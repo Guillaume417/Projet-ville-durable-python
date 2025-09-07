@@ -1,0 +1,190 @@
+import random
+import matplotlib.pyplot as plt
+ 
+def verifier_infrastructures():
+    print("\n=== Vérification des critères d'aménagement durable ===")
+    toilettes = input("Accès à des toilettes/douches existantes et suffisantes ? (oui/non) : ").strip().lower()
+    step = input("Accès à une STEP (station d'épuration) de capacité suffisante ? (oui/non) : ").strip().lower()
+    pente = input("Pente du terrain favorable ? (oui/non) : ").strip().lower()
+ 
+    reponses_valides = {"oui", "non"}
+    if toilettes not in reponses_valides or step not in reponses_valides or pente not in reponses_valides:
+        print("Réponses non reconnues. Veuillez répondre par 'oui' ou 'non'.")
+        return
+ 
+    score = sum([toilettes == "oui", step == "oui", pente == "oui"])
+ 
+    print("\n=== Résultat ===")
+    if score == 3:
+        print("Tous les critères sont remplis. Le projet est faisable.")
+    elif score == 2:
+        print("La majorité des critères sont remplis. Des ajustements peuvent être nécessaires.")
+    else:
+        print("Critères insuffisants. Le projet nécessite une révision.")
+ 
+def simuler_purification_formulaire():
+    print("\n=== Simulation de purification de l'eau ===")
+    filtration = input("L'eau passe-t-elle par un filtre à sable ? (oui/non) : ").strip().lower()
+    decantation = input("L'eau passe-t-elle par une décantation ? (oui/non) : ").strip().lower()
+    desinfection = input("L'eau est-elle désinfectée (chlore, UV, etc.) ? (oui/non) : ").strip().lower()
+ 
+    print("\n=== Résultats ===")
+    if filtration == "oui":
+        print("Impuretés solides éliminées.")
+    else:
+        print("Impuretés solides non éliminées.")
+ 
+    if decantation == "oui":
+        print("Particules fines éliminées.")
+    else:
+        print("Particules fines non éliminées.")
+ 
+    if desinfection == "oui":
+        print("Micro-organismes éliminés.")
+    else:
+        print("Risque de contamination biologique.")
+ 
+    if filtration == "oui" and decantation == "oui" and desinfection == "oui":
+        print("\nL'eau est considérée comme purifiée.")
+    else:
+        print("\nL'eau n'est pas totalement purifiée.")
+ 
+def simuler_traitement_numerique():
+    print("\n=== Simulation numérique du traitement de l'eau ===")
+ 
+    turbidite = random.uniform(50, 100)  # NTU
+    ph = random.uniform(6.0, 8.5)
+    bacteries = random.randint(1000, 5000)  # UFC/mL
+ 
+    print("\n=== Eau brute ===")
+    print(f"Turbidité : {turbidite:.2f} NTU")
+    print(f"pH : {ph:.2f}")
+    print(f"Bactéries : {bacteries} UFC/mL")
+ 
+    turbidite *= 0.3  # Filtration
+    turbidite *= 0.1  # Décantation
+    bacteries = int(bacteries * 0.01)  # Désinfection
+ 
+    print("\n=== Eau traitée ===")
+    print(f"Turbidité : {turbidite:.2f} NTU")
+    print(f"pH : {ph:.2f}")
+    print(f"Bactéries : {bacteries} UFC/mL")
+ 
+    if turbidite < 5 and bacteries < 100 and 6.5 <= ph <= 8.5:
+        print("L'eau est considérée comme potable.")
+    else:
+        print("L'eau n'est pas encore potable.")
+ 
+def simuler_intersection():
+    print("\n=== Simulation de trafic à une intersection ===")
+    vehicule_gauche = input("Un véhicule arrive de gauche ? (oui/non) : ").strip().lower()
+    vehicule_droite = input("Un véhicule arrive de droite ? (oui/non) : ").strip().lower()
+    vehicule_face = input("Un véhicule arrive en face ? (oui/non) : ").strip().lower()
+ 
+    if vehicule_droite == "oui":
+        print("Attendre : priorité au véhicule de droite.")
+    else:
+        print("Vous pouvez passer.")
+ 
+    rond_point = input("Y a-t-il un rond-point ? (oui/non) : ").strip().lower()
+    if rond_point == "oui":
+        print("Priorité aux véhicules déjà engagés dans le rond-point.")
+ 
+def simuler_espaces_verts():
+    print("\n=== Simulation d'aménagement urbain avec espaces verts ===")
+    city_size = 6
+    city_grid = [[{'traffic': 0, 'green_space': False} for _ in range(city_size)] for _ in range(city_size)]
+ 
+    for i in range(city_size):
+        for j in range(city_size):
+            city_grid[i][j]['traffic'] = random.randint(20, 100)
+ 
+    for i in range(city_size):
+        for j in range(city_size):
+            traffic = city_grid[i][j]['traffic']
+            if traffic > 80:
+                for dx in [-1, 0, 1]:
+                    for dy in [-1, 0, 1]:
+                        ni, nj = i + dx, j + dy
+                        if 0 <= ni < city_size and 0 <= nj < city_size:
+                            if city_grid[ni][nj]['traffic'] < 70:
+                                city_grid[ni][nj]['green_space'] = True
+ 
+    total_traffic = sum(city_grid[i][j]['traffic'] for i in range(city_size) for j in range(city_size))
+    green_zones = sum(1 for i in range(city_size) for j in range(city_size) if city_grid[i][j]['green_space'])
+    reduced_congestion = green_zones * 5
+    carbon_emission = total_traffic - reduced_congestion
+ 
+    traffic_map = [[city_grid[i][j]['traffic'] for j in range(city_size)] for i in range(city_size)]
+    green_map = [[1 if city_grid[i][j]['green_space'] else 0 for j in range(city_size)] for i in range(city_size)]
+ 
+    fig, axs = plt.subplots(1, 2, figsize=(12, 6))
+    axs[0].imshow(traffic_map, cmap='Reds', interpolation='none')
+    axs[0].set_title('Densité du trafic')
+    axs[0].set_xticks(range(city_size))
+    axs[0].set_yticks(range(city_size))
+ 
+    axs[1].imshow(green_map, cmap='Greens', interpolation='none')
+    axs[1].set_title('Emplacements des espaces verts')
+    axs[1].set_xticks(range(city_size))
+    axs[1].set_yticks(range(city_size))
+ 
+    plt.tight_layout()
+    plt.show()
+ 
+    print("Trafic total avant ajustement :", total_traffic)
+    print("Espaces verts ajoutés :", green_zones)
+    print("Réduction estimée de la congestion :", reduced_congestion)
+    print("Émission carbone estimée après ajustement :", carbon_emission)
+    
+def gestion_dechets():
+    print("\n=== Système de gestion des déchets ===")
+    dechet = input("Quel type de déchet voulez-vous éliminer ? (organique / plastique / métal / verre / papier) : ").strip().lower()
+
+    if dechet == "organique":
+        print("Déchet organique envoyé au compost.")
+    elif dechet == "plastique":
+        print("Plastique envoyé au centre de recyclage.")
+    elif dechet == "métal":
+        print("Métal envoyé au centre de tri des métaux.")
+    elif dechet == "verre":
+        print("Verre envoyé au recyclage du verre.")
+    elif dechet == "papier":
+        print("Papier envoyé au recyclage du papier.")
+    else:
+        print("Type de déchet non reconnu. Veuillez entrer un type valide.")
+
+ 
+def menu():
+    while True:
+        print("\n=== Menu Principal ===")
+        print("1. Vérification des infrastructures")
+        print("2. Simulation de purification (formulaire)")
+        print("3. Simulation numérique du traitement de l'eau")
+        print("4. Simulation de trafic à une intersection")
+        print("5. Simulation d'espaces verts en ville")
+        print("6. Gestion des déchets")
+        print("7. Quitter")
+
+        choix = input("Choisissez une option (1 à 7) : ").strip()
+        if choix == "1":
+            verifier_infrastructures()
+        elif choix == "2":
+            simuler_purification_formulaire()
+        elif choix == "3":
+            simuler_traitement_numerique()
+        elif choix == "4":
+            simuler_intersection()
+        elif choix == "5":
+            simuler_espaces_verts()
+        elif choix == "6":
+            gestion_dechets()
+        elif choix == "7":
+            print("Fin du programme.")
+            break
+        else:
+            print("Choix invalide. Veuillez entrer un chiffre entre 1 et 7.")
+
+ 
+if __name__ == "__main__":
+    menu()
